@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>从观察到定位：建立可复现的计算机故障排查方法｜赊月书院</title>
+<meta name="description" content="用范围界定、状态观察、假设检验、最小改动与结果复核，建立安全、可复现的计算机故障排查流程。">
+<meta name="author" content="赊月书院">
+<meta property="og:type" content="article"><meta property="og:title" content="从观察到定位：建立可复现的计算机故障排查方法"><meta property="og:description" content="排障不是不断尝试网上的偏方，而是通过证据缩小问题范围，逐步定位原因。">
+<link rel="stylesheet" href="../assets/css/site.css">
+<style>
+.article{max-width:790px;margin:0 auto;padding:42px 0 90px}.article-head{padding:42px 0 30px;border-bottom:1px solid var(--line)}.article-head h1{font-size:clamp(32px,5vw,52px);line-height:1.42}.article-meta{display:flex;gap:16px;flex-wrap:wrap;margin-top:18px;color:var(--muted);font:11px var(--mono);letter-spacing:.08em}.article-body{padding-top:34px;font-size:16px;line-height:2.05;color:var(--ink)}.article-body h2{font-size:25px;font-weight:500;margin:48px 0 16px;line-height:1.5}.article-body h3{font-size:18px;font-weight:500;margin:28px 0 10px}.article-body p{margin:0 0 18px}.article-body ul,.article-body ol{padding-left:1.5em;margin:12px 0 24px}.article-body li{padding-left:5px;margin:7px 0}.article-body blockquote{margin:28px 0;padding:8px 22px;border-left:2px solid var(--seal);color:var(--muted);background:var(--paper2)}.article-body .callout{padding:20px 22px;border:1px solid var(--line);margin:26px 0;background:var(--paper2)}.article-body .small{font-size:13px;color:var(--muted)}.article-foot{border-top:1px solid var(--line);margin-top:44px;padding-top:24px;color:var(--muted);font-size:13px}.article a{color:var(--seal);text-decoration:underline;text-underline-offset:3px}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap topin"><a class="brand" href="../index.html">赊月书院<small>SHE YUE ACADEMY</small></a><nav><a href="../index.html">首页</a><a href="../rooms/thought.html">思想</a><a href="../rooms/design.html">设计</a><a href="../rooms/research.html">研究</a><a href="../rooms/tech.html">技术</a><a href="index.html">札记</a><a href="../projects/index.html">项目</a><a href="../tools/index.html">工具</a></nav></div></header>
+<main class="wrap article">
+<header class="article-head"><div class="eyebrow">TECH · PRACTICE 004</div><h1>从观察到定位：建立可复现的计算机故障排查方法</h1><p class="subtitle">排障不是不断尝试网上的偏方，而是通过证据缩小问题范围，逐步定位原因。</p><div class="article-meta"><span>技术书房</span><span>2026.12.24</span><span>阅读约 9 分钟</span></div></header>
+<article class="article-body">
+<p>电脑出现卡顿、程序无响应、网络异常或磁盘占用升高时，最常见的反应是立刻搜索一个解决方案，然后照着执行。运气好时，问题暂时消失；运气不好时，原有问题没有解决，又引入了新的变量。</p>
+<p>可靠的故障排查与其说是「知道很多修复技巧」，不如说是一种控制变量的能力：先描述现象，再观察状态；先提出假设，再做小范围验证；每次只改变少量条件，并记录结果。</p>
+<h2>一、先描述现象，不急着命名原因</h2>
+<p>「电脑坏了」「系统很慢」都不是足够精确的故障描述。它们把现象和解释混在一起，无法指导下一步观察。</p>
+<p>更有效的描述应当回答：</p>
+<ul><li><b>发生了什么：</b>启动慢、窗口冻结、网络断开，还是某个程序退出？</li><li><b>影响范围：</b>只有一个应用，还是多个应用；只有当前账户，还是整台设备？</li><li><b>发生条件：</b>开机后立即出现，运行一段时间后出现，还是执行某项操作时出现？</li><li><b>变化过程：</b>持续存在、间歇发生，还是重启后暂时恢复？</li><li><b>最近变更：</b>是否安装软件、更新驱动、接入新设备或改变网络配置？</li></ul>
+<p>把「电脑很卡」改写成「打开浏览器后，切换标签页延迟明显，其他本地应用正常，重启后短暂恢复」，问题范围就已经缩小了一大截。</p>
+<h2>二、先观察系统状态，再决定查哪里</h2>
+<p>操作系统提供了许多观察窗口。Windows 用户可以从任务管理器、资源监视器、事件查看器和系统设置开始，不必一上来就安装所谓的一键优化软件。</p>
+<h3>CPU：看持续占用与进程分布</h3>
+<p>短暂的CPU峰值很常见，更新、解压、网页脚本和后台索引都可能造成瞬时负载。更值得关注的是持续高占用：哪个进程长期占用资源？多个核心是否都繁忙？系统整体响应是否同步变慢？单看一个瞬时数字，很容易把正常活动误判为故障。</p>
+<h3>内存：看压力，而不只看已用百分比</h3>
+<p>内存使用率高并不必然意味着异常。系统会利用空闲内存进行缓存。应结合可用内存、提交量、硬错误频率、磁盘活动和实际卡顿判断。如果应用不断增长且退出后不释放，才值得进一步检查是否存在异常占用或资源泄漏。</p>
+<h3>磁盘：区分容量、活动时间与响应延迟</h3>
+<p>磁盘空间不足、持续高活动时间和读写响应慢，是不同问题。系统更新或文件索引可能造成短时繁忙；如果磁盘长期满负荷，同时系统响应明显迟缓，就应进一步查看具体进程、文件操作和设备健康状态。不要仅凭「磁盘100%」就直接认定硬盘损坏。</p>
+<h3>网络：区分本机、路由与外部服务</h3>
+<p>网页打不开，可能是本机网络配置、无线连接、路由器、DNS、运营商链路，也可能只是目标网站服务异常。先比较多个网站和多个设备，再逐层检查，避免把远端服务故障误判成本机问题。</p>
+<h2>三、用假设缩小范围</h2>
+<p>观察之后，不要同时尝试十种修复方法。先提出两到三个能够区分的假设，并写下每个假设预期出现什么证据。</p>
+<p>例如浏览器卡顿，可以提出：</p>
+<ol><li>某个标签页或扩展程序占用资源；</li><li>浏览器配置或缓存出现异常；</li><li>系统内存压力导致频繁换页；</li><li>网络响应慢，被误认为浏览器本身卡顿。</li></ol>
+<p>接下来选择成本最低、风险最小的检查来区分它们：观察具体进程资源、暂时关闭可疑标签或扩展、比较其他浏览器、检查系统内存压力，或测试本地与网络应用的响应差异。</p>
+<div class="callout"><b>一个好假设应当可以被检验</b><p>不要写「系统可能有问题」。改成「如果是某个扩展导致卡顿，那么在禁用该扩展并重启浏览器后，现象应当明显减轻」。如果结果没有变化，就降低这个假设的可信度。</p></div>
+<h2>四、一次只做一个最小改动</h2>
+<p>同时更新驱动、清理注册表、关闭服务、修改网络配置，哪怕问题最终消失，也无法知道究竟哪一步起了作用。更糟的是，多个改动可能互相影响，让原本可定位的问题变得复杂。</p>
+<p>更稳妥的顺序是：</p>
+<ol><li>先记录当前状态和错误信息；</li><li>优先采用只读检查，不改变系统配置；</li><li>选择一个可逆、影响范围小的测试；</li><li>观察结果，并与原始状态比较；</li><li>只有证据支持时，才扩大处理范围。</li></ol>
+<p>如果需要改动系统设置、卸载驱动或调整启动项，先确认用途、影响和恢复方法。涉及注册表、磁盘分区、固件、加密、账户权限或生产数据的操作，不应在不了解后果时照搬网络教程。</p>
+<h2>五、验证修复，而不是看到一次恢复就宣布解决</h2>
+<p>故障消失一次，不等于根因已经消除。可能只是负载暂时下降，服务重新连接，或问题触发条件暂时没有出现。</p>
+<p>验证至少包括三个层面：</p>
+<ul><li><b>现象验证：</b>原来的问题是否按相同步骤再次出现？</li><li><b>状态验证：</b>相关资源指标、日志或错误信息是否恢复正常？</li><li><b>稳定性验证：</b>在正常使用一段时间、重启或重复操作后，问题是否仍未复现？</li></ul>
+<p>记录修复前后的差异，尤其要保留错误代码、事件时间、进程名称和配置变更。未来问题再次出现时，这些记录会比「上次好像重装过什么」有用得多。</p>
+<h2>六、建立一份自己的排障记录</h2>
+<p>每次遇到值得记录的问题，都可以用同一张简表：</p>
+<ul><li><b>现象：</b>准确描述发生了什么。</li><li><b>环境：</b>系统版本、设备、应用版本及网络条件。</li><li><b>复现步骤：</b>怎样稳定触发问题。</li><li><b>观察证据：</b>资源指标、日志、错误代码与截图。</li><li><b>假设：</b>可能原因及各自的验证方式。</li><li><b>测试：</b>做了什么最小改动，结果如何。</li><li><b>结论：</b>已确认的原因、尚未确认的部分。</li><li><b>回退：</b>如何恢复原状，以及是否需要后续观察。</li></ul>
+<p>长期积累后，你会逐渐拥有一份属于自己的设备知识库。它记录的不只是「怎么修」，更重要的是「为什么判断这是原因」。</p>
+<h2>结语：高手不是从不遇到问题，而是更少盲目行动</h2>
+<p>熟练者看起来似乎能够迅速找到故障，但速度往往来自长期积累的模式识别：知道先看什么，知道哪些现象具有区分度，也知道哪些操作风险太高、不值得贸然尝试。</p>
+<p>初学者不必模仿高手的速度。先练习把问题描述准确，把状态观察完整，把假设写清楚，把改动控制在最小范围。只要每次排查都留下证据，经验就会逐渐沉淀为方法，方法最终才可能变成直觉。</p>
+<blockquote>不要先问「有什么命令可以修好它」，先问「我现在掌握了什么证据，下一步哪项检查最能减少不确定性」。</blockquote>
+<div class="callout"><b>动手练习</b><p>打开 Windows 任务管理器，观察 CPU、内存、磁盘和网络。记录一个你认为值得研究的现象，不要结束进程，也不要修改系统设置。尝试用「现象—范围—证据—假设—下一项检查」五句话描述它。</p><p class="small">涉及系统级改动前，先备份重要数据，并确认操作的影响范围与回退方式。</p></div>
+<div class="article-foot"><p>归属：赊月书院 · 技术书房</p><p><a href="../rooms/tech.html">返回技术书房</a>　／　<a href="index.html">返回近来札记</a></p></div>
+</article>
+</main>
+<footer class="wrap footer"><span>© 2026 SHE YUE ACADEMY · 赊月书院</span><span>以月为灯 · 以学为伴</span></footer>
+</body></html>
