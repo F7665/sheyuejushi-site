@@ -1,27 +1,40 @@
 # 外部应用资产盘点
 
-核验日期：2026-12-25
-
-六个 Pages 项目及其自定义域名已在同一 Cloudflare 账号中登记；六个自定义域名的 Pages 状态均已返回 active，DNS CNAME 已创建。新域名的页面功能、音频资源、学习进度和移动端体验仍需逐项实测。项目目前未连接 Git 仓库；账号与部署权限已核实，源文件备份和数据处理细节仍待进一步盘点。
+> 盘点日期：2026-12-25  
+> 本文件记录外部托管应用的入口、已知状态与尚待核验事项。状态不是永久保证，正式发布前应重新检查。
 
 ## 六门日课
 
-| 名称 | URL | 状态 |
-|---|---|---|
-| 听风入语 | https://listen.sheyuejushi.ccwu.cc/ | Pages 域名 active；功能待实测 |
-| 逐字信箋 | https://reading.sheyuejushi.ccwu.cc/ | Pages 域名 active；功能待实测 |
-| 美音拾韵 | https://accent.sheyuejushi.ccwu.cc/ | Pages 域名 active；功能待实测 |
-| 言葉の旅 | https://nihongo.sheyuejushi.ccwu.cc/ | Pages 域名 active；功能待实测 |
-| 辨音知微 | https://phoneme.sheyuejushi.ccwu.cc/ | Pages 域名 active；功能待实测 |
-| あいうえお | https://gojuon.sheyuejushi.ccwu.cc/ | Pages 域名 active；功能待实测 |
+六个 Pages 项目及其自定义域名已在同一 Cloudflare 账号中管理。此前核验时六个自定义域名的 Pages 状态均为 active，DNS CNAME 已创建。该状态只说明域名／Pages 配置曾经有效，不代表应用内部功能已经通过完整验收。
+
+| 名称 | URL | 已知状态 | 尚待核验 |
+|---|---|---|---|
+| 听风入语 | https://listen.sheyuejushi.ccwu.cc/ | Pages 域名此前核验为 active | 功能、音频、进度、移动端 |
+| 逐字信箋 | https://reading.sheyuejushi.ccwu.cc/ | Pages 域名此前核验为 active | 功能、文本资源、进度、移动端 |
+| 美音拾韵 | https://accent.sheyuejushi.ccwu.cc/ | Pages 域名此前核验为 active | 功能、音频、进度、移动端 |
+| 言葉の旅 | https://nihongo.sheyuejushi.ccwu.cc/ | Pages 域名此前核验为 active | 功能、音频、进度、移动端 |
+| 辨音知微 | https://phoneme.sheyuejushi.ccwu.cc/ | Pages 域名此前核验为 active | 功能、音频、进度、移动端 |
+| あいうえお | https://gojuon.sheyuejushi.ccwu.cc/ | Pages 域名此前核验为 active | 功能、音频、进度、移动端 |
 
 ## 其他入口
 
-| 项目 | URL | 状态 |
-|---|---|---|
-| 任务中心 | https://sheyue-task-hub.pages.dev/ | 功能、数据依赖待核验 |
-| 工具集 | https://toolbox-1gp.pages.dev/ | 工具明细、源码归属待核验 |
+| 项目 | URL | 已知状态 | 尚待核验 |
+|---|---|---|---|
+| 任务中心 | https://sheyue-task-hub.pages.dev/ | 已有独立访问入口 | 功能、数据依赖、源码归属、隐私 |
+| 工具集 | https://toolbox-1gp.pages.dev/ | 已有独立访问入口；工具集共十八件 | 工具逐项可用性、源码归属、数据处理 |
 
-## 下一步
+## 资产管理边界
 
-逐项检查可用性、源码仓库、Cloudflare Pages 项目归属、第三方 API、数据库与用户数据处理、隐私说明、移动端体验及备份恢复。未确认权属前不迁移、不合并、不宣称为书院自有应用。
+- 外部链接可作为书院入口展示，但不能仅凭域名或页面可访问就认定为书院自研或拥有完整维护权。
+- 未确认源码仓库、部署权限、第三方 API、数据库和用户数据处理方式前，不迁移、不合并、不作权属承诺。
+- 需要进一步确认源码备份、恢复流程、域名续期、访问控制和隐私说明。
+- 用户数据、学习进度与跨应用同步能力必须通过实际测试确认，不从页面导航推断。
+
+## 下一步核验清单
+
+1. 逐一打开六门日课应用，检查核心流程和错误状态。
+2. 核对 Cloudflare Pages 项目、绑定域名、部署来源与最近部署。
+3. 确认每个项目的源文件备份和可恢复性。
+4. 检查音频、图片、字体和第三方 API 的来源与可用性。
+5. 盘点是否收集个人数据、保存位置、保留期限及隐私告知。
+6. 检查手机端布局、键盘操作和无障碍表现。
