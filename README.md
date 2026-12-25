@@ -8,7 +8,7 @@
 - GitHub 仓库：https://github.com/F7665/sheyuejushi-site
 - 自定义域名：由根目录 `CNAME` 文件配置为 `sheyuejushi.ccwu.cc`
 - 当前生产分支：`main`
-- V0.9.0 开发分支：`v0.9.0-development`
+- V0.9.0 整合分支：`v0.9.0-integration`
 
 ## 项目结构
 
