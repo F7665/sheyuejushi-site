@@ -1,19 +1,19 @@
 # 外部应用资产盘点
 
-核验日期：2026-12-24
+核验日期：2026-12-25
 
-以下 URL 来自首页源代码。当前无法从浏览器检索工具读取子站正文，因此仅确认首页存在这些链接，不据此判断应用宕机或正常。源码仓库、账号归属、维护权限、数据存储和隐私行为仍待核验。
+六个 Pages 项目及其自定义域名已在同一 Cloudflare 账号中登记；六个自定义域名的 Pages 状态均已返回 active，DNS CNAME 已创建。新域名的页面功能、音频资源、学习进度和移动端体验仍需逐项实测。项目目前未连接 Git 仓库；账号与部署权限已核实，源文件备份和数据处理细节仍待进一步盘点。
 
 ## 六门日课
 
 | 名称 | URL | 状态 |
 |---|---|---|
-| 听风入语 | https://english-daily-cg6.pages.dev/ | URL 已确认；功能待核验 |
-| 逐字信箋 | https://daily-english-reading-6k0.pages.dev/ | URL 已确认；功能待核验 |
-| 美音拾韵 | https://us-english-course.pages.dev/ | URL 已确认；功能待核验 |
-| 言葉の旅 | https://nihongo-daily-3ky.pages.dev/ | URL 已确认；功能待核验 |
-| 辨音知微 | https://phoneme-lab.pages.dev/ | URL 已确认；功能待核验 |
-| あいうえお | https://gojuon-3ht.pages.dev/ | URL 已确认；功能待核验 |
+| 听风入语 | https://listen.sheyuejushi.ccwu.cc/ | Pages 域名 active；功能待实测 |
+| 逐字信箋 | https://reading.sheyuejushi.ccwu.cc/ | Pages 域名 active；功能待实测 |
+| 美音拾韵 | https://accent.sheyuejushi.ccwu.cc/ | Pages 域名 active；功能待实测 |
+| 言葉の旅 | https://nihongo.sheyuejushi.ccwu.cc/ | Pages 域名 active；功能待实测 |
+| 辨音知微 | https://phoneme.sheyuejushi.ccwu.cc/ | Pages 域名 active；功能待实测 |
+| あいうえお | https://gojuon.sheyuejushi.ccwu.cc/ | Pages 域名 active；功能待实测 |
 
 ## 其他入口
 
