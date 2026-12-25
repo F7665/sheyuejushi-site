@@ -6,13 +6,14 @@
 
 - 正式网站：https://sheyuejushi.ccwu.cc
 - GitHub 仓库：https://github.com/F7665/sheyuejushi-site
-- 自定义域名：由根目录 `CNAME` 文件配置为 `sheyuejushi.ccwu.cc`
-- 当前生产分支：`main`
-- V0.9.0 发布候选分支：`v0.9.0-release-candidate`
+- 自定义域名：`sheyuejushi.ccwu.cc`（根目录 `CNAME`）
+- 生产分支：`main`
+- 当前版本基线：`V0.9.0`
+- 当前主分支最近核验提交：`7d0e1c73d675435f85c64110097fae989e1cff9b`
 
 ## 项目结构
 
-本项目采用可由 GitHub Pages 直接托管的静态网站结构。当前站点采用 GitHub Pages 可直接托管的静态多页面结构，由根目录首页连接四间书房、札记、项目档案与工具中心。页面无需构建步骤，可直接部署。
+本项目采用 GitHub Pages 可直接托管的静态多页面结构。首页连接六门日课、四间书房、独立的七种武器、近来札记与项目档案；工具中心作为独立入口保留。页面无需构建步骤，可直接部署。
 
 ## 本地预览
 
@@ -24,11 +25,13 @@ python -m http.server 8000
 
 然后访问 `http://localhost:8000`。
 
-## 发布说明
+## 发布与版本
 
-GitHub Pages 当前生产发布配置应以仓库 Settings → Pages 的实际设置及最近一次部署记录为准。自定义域名已写入 `CNAME`；DNS 与 HTTPS 状态应在 GitHub Pages 和域名服务商控制台核验。不要根据旧版说明重新配置或删除现有 DNS 记录。
-
-本版本的结构、内容与后续维护基线见 [V0.9.0 建设路线图](V0.9.0-ROADMAP.md)。
+- 当前生产分支为 `main`；不要再将 `v0.9.0-release-candidate` 描述为当前发布候选。
+- V0.9.0 已完成主线整合。后续导航修正属于该版本基线上的维护更新，详见 [CHANGELOG.md](CHANGELOG.md)。
+- 当前主线提交与线上实际部署版本必须分别核验。仅凭代码已合并，不代表 GitHub Pages 已完成部署或自定义域名已呈现该提交。
+- GitHub Pages 发布来源、DNS 与 HTTPS 状态，以仓库 Settings → Pages、Actions 部署记录及域名服务商控制台为准。
+- 项目结构、栏目职责与维护边界见 [项目维护基线](V0.9.0-ROADMAP.md)。
 
 ## 内容与维护原则
 
@@ -36,7 +39,8 @@ GitHub Pages 当前生产发布配置应以仓库 Settings → Pages 的实际�
 - 不把外部托管应用描述为书院自有产品，除非源码、维护权与权属已确认。
 - 不在公开仓库提交密码、API 密钥、私人笔记或敏感资料。
 - 尊重访问者隐私；未经评估不添加追踪脚本。
-- 每次正式发布均更新版本号、变更记录与回滚依据。
+- 每次正式发布均更新变更记录、版本号（如有版本升级）与回滚依据。
+- 七种武器保持独立栏目；未经明确要求，不擅自改动其内容。
 
 ---
 © 2026 赊月书院 · SHE YUE ACADEMY
