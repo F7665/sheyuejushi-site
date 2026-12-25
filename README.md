@@ -8,11 +8,11 @@
 - GitHub 仓库：https://github.com/F7665/sheyuejushi-site
 - 自定义域名：由根目录 `CNAME` 文件配置为 `sheyuejushi.ccwu.cc`
 - 当前生产分支：`main`
-- V0.9.0 开发分支：`v0.9.0-development`
+- V0.9.0 整合分支：`v0.9.0-integration`
 
 ## 项目结构
 
-本项目采用可由 GitHub Pages 直接托管的静态网站结构。当前生产站点仍由根目录 `index.html` 提供；V0.9.0 在独立开发分支逐步建立多页面结构。未经检查与验收，不会直接覆盖生产分支。
+本项目采用可由 GitHub Pages 直接托管的静态网站结构。当前站点采用 GitHub Pages 可直接托管的静态多页面结构，由根目录首页连接四间书房、札记、项目档案与工具中心。页面无需构建步骤，可直接部署。
 
 ## 本地预览
 
@@ -28,7 +28,7 @@ python -m http.server 8000
 
 GitHub Pages 当前生产发布配置应以仓库 Settings → Pages 的实际设置及最近一次部署记录为准。自定义域名已写入 `CNAME`；DNS 与 HTTPS 状态应在 GitHub Pages 和域名服务商控制台核验。不要根据旧版说明重新配置或删除现有 DNS 记录。
 
-V0.9.0 的开发、检查与发布步骤见 [V0.9.0 建设路线图](V0.9.0-ROADMAP.md)。
+本版本的结构、内容与后续维护基线见 [V0.9.0 建设路线图](V0.9.0-ROADMAP.md)。
 
 ## 内容与维护原则
 
